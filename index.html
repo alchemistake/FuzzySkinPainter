@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fuzzy Skin Painter</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="main-column">
+            <h1>Fuzzy Skin Painter</h1>
+            <p>Process your 3MF files to automatically paint fuzzy skin in OrcaSlicer. Drop a file or click to upload.
+            </p>
+
+            <div class="drop-zone" id="dropZone">
+                <div class="drop-icon">📁</div>
+                <p>Drop your .3mf file here<br>or click to browse</p>
+                <input type="file" id="fileInput" accept=".3mf">
+            </div>
+
+            <button class="btn" id="processBtn" disabled>Process File</button>
+
+            <div class="status" id="status"></div>
+
+            <div class="file-info" id="fileInfo" style="display: none;">
+                <strong>Selected File:</strong>
+                <span id="fileName"></span>
+            </div>
+
+            <div class="information">
+                <h2>Feedback!</h2>
+                <p>If you test on other slicers or CAD programs please inform me or open a PR to support those.</p>
+                <div class="social-buttons">
+                    <a href="https://twitter.com/alchemistake" class="social-btn twitter" target="_blank"
+                        rel="noopener noreferrer">Twitter</a>
+                    <a href="https://github.com/alchemistake/fuzzyskinpainter" class="social-btn github" target="_blank"
+                        rel="noopener noreferrer">GitHub</a>
+                </div>
+            </div>
+
+            <div class="information">
+                <h2>Support This Tool</h2>
+                <p>If you find this tool useful, consider supporting my work!</p>
+                <div class="donation-buttons">
+                    <a href="https://ko-fi.com/mralche" class="donate-btn" target="_blank" rel="noopener noreferrer">☕
+                        Buy me a coffee</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="sidebar">
+            <h2>Setup Guide</h2>
+
+            <h3>Getting Started: Onshape</h3>
+            <p>Select the faces you want to have fuzzy skin, right-click and then select <span>Add appearance to
+                    face...<span></p>
+
+            <img src="imgs/image.png" class="guide-image" />
+
+            <p>You are free to choose the appearance. Only catch is that it cannot match current body that face is lying
+                on.</p>
+            <h4>Example</h4>
+            <img src="imgs/image3.png" class="guide-image" />
+            <h4>Tip!</h4>
+            <p>If you want your Onshape environment look uniform you can change the color value by 1 in any field, it
+                will look the same for human eyes, but computer will know that they are different.</p>
+            <img src="imgs/image6.png" class="guide-image" />
+            <p>These two colors have different R values, 233 vs 234</p>
+
+            <h3>OrcaSlicer</h3>
+            <p>Go to your fuzzy skin settings, then select <span>Painted Only</span> on <span>Fuzzy Skin</span> option
+            </p>
+            <p>Update other fuzzy skin parameters as you wish.</p>
+
+            <img src="imgs/image1.png" class="guide-image" />
+
+            <h3>Final Result</h3>
+
+            <img src="imgs/image3.png" class="guide-image" />
+            <img src="imgs/image4.png" class="guide-image" />
+            <h4>Zoomed up</h4>
+            <img src="imgs/image5.png" class="guide-image" />
+        </div>
+    </div>
+
+    <script src="js/jszip.min.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
